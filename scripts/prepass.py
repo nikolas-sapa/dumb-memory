@@ -22,7 +22,7 @@ for split, qid in my_work:
     turns = am._load_turns(os.path.join("stores", split, qid))
     chunks = am._chunks(turns)
     vecs = []
-    for i in range(0, len(chunks), 64):
+    for i in range(0, len(chunks), 256):
         batch = [c["text"] for c in chunks[i:i + 64]]
         vecs.extend(am._ollama_embed(batch))
         ingest.append({"qid": qid, "tokens": sum(am._tokens(b) for b in batch)})
