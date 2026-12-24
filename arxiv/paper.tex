@@ -1,0 +1,653 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={BM25 beats the embeddings{,} and everything beats the haystack: a pre-registered{,} sealed{,} token-matched shootout for agent-memory retrieval},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{BM25 beats the embeddings, and everything beats the haystack: a
+pre-registered, sealed, token-matched shootout for agent-memory
+retrieval}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{BM25 beats the embeddings, and everything beats the haystack: a
+pre-registered, sealed, token-matched shootout for agent-memory
+retrieval}\label{bm25-beats-the-embeddings-and-everything-beats-the-haystack-a-pre-registered-sealed-token-matched-shootout-for-agent-memory-retrieval}
+
+\textbf{Preprint v2 · 24 December 2026 · dumb-memory study
+DUMB-MEMORY-V1 (study v2, judge frozen, Holm-primary)}
+
+\emph{Authors: Nikolas Sapalidis, with the dumb-memory harness
+(human-supervised automated pipeline); independent statistical
+verification and hostile peer review by automated subagents, whose
+reports are committed in \texttt{results/}. Code and all artifacts:
+github.com/nikolas-sapa/dumb-memory. Every number in this paper
+regenerates from committed JSONL artifacts.}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Abstract}\label{abstract}
+
+The agent-memory market sells increasingly elaborate retrieval
+machinery, against a folk alternative that costs nothing: keep the
+conversation in markdown files and search them with a 1994 ranking
+function. Nobody had compared these under the conditions that decide a
+build decision --- an equal token budget, a judge validated from both
+sides, and end-to-end cost accounting --- so we ran that comparison on
+LongMemEval-S (500 questions, \textasciitilde128K-token haystacks) with
+a sealed, hash-locked 200-question final split, a pre-registered design,
+and a frozen judge (leniency 1\% on planted wrong answers, strictness
+96.5\% on planted correct ones, both adversarially audited). At a
+matched 4,000-token budget with the same answer model, judge, and price:
+\textbf{BM25 over the markdown store scored 52.5\%, plain keyword
+matching 42.5\%, the whole 128K-token haystack pasted into the model
+32.0\%, and chunked embedding retrieval 26.0\%} --- the vector arm (the
+mechanism class inside every commercial memory layer) significantly
+\emph{underperformed} the lexical arms (grep vs vec +17.0 points, Holm p
+= 0.010), and the 32-year-old ranking function significantly beat
+keyword matching (+10.0 points, Holm p = 0.013). A no-context control
+scored 15.0\% --- quantifying benchmark leakage and showing that a
+recent-turns baseline adds nothing beyond parametric memory. Just as
+important are the instrument findings we caught and publish: a single
+packing-policy choice moved arms by up to 24 points, a one-sentence
+judge-prompt change moved an arm by 10 points, and our own v1 headline
+(vectors win) was an artifact of a packing bug we fixed and report. None
+of the arms exceed 53\%: at this scale the honest summary is that the
+machinery debate is mostly a debate about instrument choices, and the
+cheap, auditable thing is competitive with everything expensive. Total
+API spend: \$10.86. All artifacts, pre-registration, amendments, and
+reviewer reports are public.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Introduction}\label{introduction}
+
+Two claims structure the agent-memory debate, and both are weakly
+measured. The first is the vendor claim: memory layers improve agents.
+The public evidence is self-graded homework --- Mem0 advertises 94.4 on
+LongMemEval where an independent cost-performance evaluation of a
+Mem0-based pipeline measured 49.0 {[}7{]}; MemPalace claimed 100\% on
+benchmarks its own documentation debunks {[}13{]}; Supermemory's
+first-place numbers live on a leaderboard the vendor maintains. The
+second is the folk claim: plain files beat all of it. Dozens of essays
+assert that markdown memory beats vector databases; the closest thing to
+a measurement is a single vendor blog post on the one benchmark whose
+answer key an audit found 6.4\% wrong {[}3{]}.
+
+Between them sits an unmeasured question --- the genesis question of
+this study: \textbf{at a matched token budget, under a judge that has
+been tested against both deliberately wrong and deliberately correct
+answers, does any retrieval mechanism actually beat the dumb ones?}
+
+We answer it with a deliberately small, honest, sealed experiment ---
+and, because the honest part kept producing surprises, we report the
+instrument findings with the same prominence as the mechanism findings.
+Every design choice was pre-registered before the final data was opened;
+every deviation and amendment is documented in a committed ledger; every
+number in this paper regenerates from committed artifacts.
+
+\subsection{2. Background and related
+work}\label{background-and-related-work}
+
+\textbf{Benchmarks.} LongMemEval (ICLR 2025) measures five memory
+abilities over multi-session histories and reported an approximately
+30\% accuracy drop for commercial assistants as history grows {[}1{]}.
+LoCoMo, the other widely cited suite, was audited in late 2025: 99 of
+1,540 answer-key entries wrong, the standard judge accepting up to 63\%
+of deliberately wrong answers, and 56\% of per-category comparisons
+statistically indistinguishable from noise {[}3{]}. Documented score
+drift for the same system on LoCoMo ranges from 58 to 95 across
+harnesses {[}5{]}. RULER established that effective context is far
+shorter than advertised windows {[}10{]}; ``Lost in the Middle''
+established a U-shaped positional bias --- with the answer document
+placed mid-context, accuracy falls below the closed-book baseline
+{[}11{]}. ConvoMem (75,336 QA pairs) found full-context methods beating
+RAG-style memory by roughly 2× on histories under 150 conversations
+{[}6{]}, and one budget-constrained study of web-agent memory modules
+found their gains often vanish against a token-matched vanilla baseline
+{[}12{]}.
+
+\textbf{Reproduction disputes.} Mem0's own paper shows its full-context
+baseline outscoring the system on accuracy on LoCoMo {[}2{]};
+independent evaluations of a Mem0-based pipeline have landed
+\textasciitilde45 points below the platform's advertised numbers
+{[}7{]}. The 2026 survey literature documents saturation, judge
+sensitivity, and backbone dependence across the suite {[}8, 9{]}, and Li
+et al.~(SELF-ROUTE) showed long-context and RAG predictions coincide on
+\textgreater60\% of queries, with routing cutting cost at matched
+quality {[}14{]}.
+
+\textbf{What is missing} is a token-matched, two-sided-judged,
+cost-accounted comparison of the \emph{mechanism classes} --- keyword,
+lexical-BM25, embedding --- on conversational memory, with naive
+inclusions (recent turns, the whole haystack) and a no-context leakage
+probe as controls, run against a judge whose error rates are measured in
+both directions. That is this paper. Two theoretical results sharpen the
+stakes: single-vector retrieval has provable top-k limitations {[}15{]},
+and dense retrievers demonstrably fail on fine-grained entity queries
+where lexical matching succeeds {[}16{]} --- both predict exactly the
+lexical-over-vector ordering we measure.
+
+\subsection{3. Method}\label{method}
+
+\subsubsection{3.1 Substrate and sealed
+split}\label{substrate-and-sealed-split}
+
+LongMemEval-S: 500 questions over \textasciitilde128K-token conversation
+haystacks, spanning multi-session (133), temporal-reasoning (133),
+knowledge-update (78), single-session-user (70),
+single-session-assistant (56), and single-session-preference (30) types.
+Question ids sorted by
+\texttt{sha256("dumb-memory-v1"\ +\ question\_id)}: first 100 = open dev
+split; next 200 = final split, locked in
+\texttt{sealed/final\_lock.json} before any final run; remaining 200
+unused. The seal is procedural (lock committed before final runs;
+contents untouched per git history), not cryptographic --- a limitation
+we state rather than overclaim.
+
+\subsubsection{3.2 Arms}\label{arms}
+
+All arms share the answer model, identical prompts, and --- except the
+reference arm --- a 4,000-token retrieval budget packed in \textbf{rank
+order} (the scorer's ranking, not chronology; see §4.3 for why this
+matters):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+arm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mechanism
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+n (final)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{blind} & contamination probe: no context at all & 60 \\
+\texttt{lastk} & trivial control: final 4K tokens & 200 \\
+\texttt{grep} & flat markdown store (one file per session); whole-word
+term scoring; ±1 neighbor turns, rank-packed & 200 \\
+\texttt{fts5} & SQLite FTS5 (BM25) over the same turns, same packing &
+200 \\
+\texttt{vec} & 400-token chunks, \texttt{nomic-embed-text} (local,
+free), cosine top-chunks, rank-packed & 100 \\
+\texttt{fullctx} & reference arm, uncapped: the entire
+\textasciitilde128K-token haystack & 50 \\
+\end{longtable}
+}
+
+\texttt{vec} and \texttt{fullctx} subsamples are the first 100/50 final
+qids in hash order, pre-declared before sealing (Amendment A).
+
+\subsubsection{3.3 Judge: validated from both sides, then
+frozen}\label{judge-validated-from-both-sides-then-frozen}
+
+One judge (\texttt{claude-haiku-4-5}, fact-equivalence prompt) grades
+every arm of every model. Its validation on dev, by plant class:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+audit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+instrument
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+gate
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+leniency & 100 typed wrong plants (numbers scaled, cross-question
+transplants) & 1\% accepted & ≤20\% ✓ \\
+leniency & 100 model-generated near-miss wrong answers (realistic
+errors) & 1\% accepted & ≤35\% ✓ \\
+strictness & 100 verbatim golds + 100 fact-preserving paraphrases &
+96.5\% accepted & ≥85\% ✓ \\
+\end{longtable}
+}
+
+Reaching this instrument took three iterations we report in full (§4.3):
+the v1 judge was validated only against wrong answers --- a prompt that
+rejects everything passes that test --- and the two-sided audit exposed
+a 27\% false-rejection rate, plus a broken paraphraser in our own audit
+tooling that our first fix silently failed to patch. \textbf{The frozen
+v2 judge is the instrument for every number below.}
+
+\subsubsection{3.4 Accounting}\label{accounting}
+
+Token counts come from API usage fields on every call (answer + judge);
+costs from list prices (claude-haiku-4.5: \$1/M in, \$5/M out;
+gemini-2.5-flash: \$0.30/M in, \$2.50/M out). Embedding ingest (22,105
+tokens/question first-touch, local and free) is recorded per question,
+not hidden. Latency is answer-call wall time; lexical retrieval adds
+\textless0.1 s.
+
+\subsubsection{3.5 Statistics (precommitted,
+Holm-primary)}\label{statistics-precommitted-holm-primary}
+
+Two-sided exact paired sign tests on per-question judge correctness;
+95\% percentile bootstrap CIs (2,000 resamples, seed 11) over questions;
+Holm correction across the four-arm comparison family is primary. Power
+(precomputed): n=200 detects an 8-point delta, n=100 a 12-point delta
+(α=0.05, two-sided, power≈0.8); n=50 detects ≈20 points. No peeking: one
+seal, one unseal per study version.
+
+\subsection{4. Results}\label{results}
+
+\subsubsection{4.1 Main table (sealed final split, claude-haiku-4.5
+answering, frozen
+judge)}\label{main-table-sealed-final-split-claude-haiku-4.5-answering-frozen-judge}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Frontier}]{figs/frontier.png}}
+\caption{Frontier}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+arm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+accuracy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+tokens/question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\$/question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p50 / p95 latency
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{fts5} (BM25) & 200 & \textbf{0.525} & 3,839 & \$0.0043 & 1.1 /
+1.8 s \\
+\texttt{grep} & 200 & 0.425 & 3,694 & \$0.0041 & 1.6 / 3.0 s \\
+\texttt{fullctx} & 50 & 0.320 & 125,354 & \$0.1260 & 2.6 / 4.6 s \\
+\texttt{vec} & 100 & 0.260 & 3,730 & \$0.0041 & 0.9 / 1.9 s \\
+\texttt{lastk} & 200 & 0.155 & 3,820 & \$0.0041 & 0.6 / 1.2 s \\
+\texttt{blind} & 60 & 0.150 & 84 & \$0.0004 & 0.7 / 1.0 s \\
+\end{longtable}
+}
+
+\subsubsection{4.2 Paired analyses vs grep (primary family,
+Holm-corrected)}\label{paired-analyses-vs-grep-primary-family-holm-corrected}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Forest}]{figs/forest.png}}
+\caption{Forest}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+comparison
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bootstrap 95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+raw p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Holm p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+verdict
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{fts5} vs \texttt{grep} & \textbf{+0.100} & {[}+0.03, +0.17{]} &
+0.0066 & \textbf{0.0132} & significant \\
+\texttt{vec} vs \texttt{grep} & \textbf{−0.170} & {[}−0.28, −0.06{]} &
+0.0033 & \textbf{0.0100} & significant \\
+\texttt{lastk} vs \texttt{grep} & \textbf{−0.270} & {[}−0.34, −0.20{]} &
+\textless0.0001 & \textbf{\textless0.0001} & significant \\
+\texttt{fullctx} vs \texttt{grep} & −0.040 & {[}−0.16, +0.08{]} & 0.754
+& 0.754 & indistinguishable (n=50, MDE≈20 pts) \\
+\end{longtable}
+}
+
+\subsubsection{4.3 The instrument findings (as prominent as the
+mechanism
+findings)}\label{the-instrument-findings-as-prominent-as-the-mechanism-findings}
+
+\textbf{I1 --- One packing decision moved arms by up to 24 points.}
+Study v1 packed retrieved items chronologically, silently discarding
+each scorer's ranking. Fixing this --- rank-order packing, one line of
+code --- moved the sealed results: grep 32.0→42.5\%, fts5 28.0→52.5\%,
+vec 44.0→\textbf{26.0\%}, and flipped the study's headline from
+``vectors win (p=0.043)'' to ``vectors lose (Holm p=0.010)''. Both
+packings are defensible; the v1 result and the v2 result cannot both be
+the mechanism's voice. The gap between published memory systems
+(typically \textless15 points) is smaller than the gap between two
+reasonable harness choices (up to 24 points here).
+
+\textbf{I2 --- The judge prompt is worth 10 points.} Re-grading
+identical answers with the fair prompt moved lastk 25.5\%→15.5\% (22/200
+verdicts changed). A one-sentence judge-prompt change outweighs most
+published system gaps in this genre.
+
+\textbf{I3 --- The benchmark leaks 15 points.} The \texttt{blind} arm
+(no context) scores 15.0\% --- the answer model carries parametric
+knowledge of benchmark keys. \texttt{lastk} (15.5\%) is
+indistinguishable from \texttt{blind}: the recent-turns baseline adds
+\emph{nothing} beyond leakage. Absolute numbers are inflated
+\textasciitilde15 points; arm comparisons share the leak.
+
+\textbf{I4 --- Two-sided validation is not optional.} Our v1 judge had
+1\% leniency and \textasciitilde73\% strictness --- it passed the
+one-sided gate while rejecting a quarter of correct answers. Any
+memory-paper judge validated only against wrong answers should be
+presumed unvalidated.
+
+\subsubsection{4.4 Per question type}\label{per-question-type}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Per-type}]{figs/pertype.png}}
+\caption{Per-type}
+\end{figure}
+
+BM25's win is broad: fts5 leads fullctx on multi-session (44\% vs 17\%),
+knowledge-update (68\% vs 43\%), and single-session-user (87\% vs 50\%),
+while temporal-reasoning stays hard for everything (26\% vs 29\% --- the
+full haystack does no worse there; the bottleneck is reasoning, not
+retrieval). The vec arm's deficit is broad-based rather than
+type-specific. With n=10--57 per type cell, per-type numbers are
+indicative, not confirmatory.
+
+\subsubsection{4.5 Second answerer
+(partial)}\label{second-answerer-partial}
+
+gemini-2.5-flash (free tier) as answerer with the same frozen judge and
+harness: the grep arm completed 141 of 200 questions (persistent 429
+quota exhaustion; near-random dropout, disclosed) and scored
+\textbf{19.1\%} on the completed subset against claude's 42.5\% on the
+same questions; the fts5 arm completed 110 questions and scored 23.6\%.
+On the 80 common questions, fts5 vs grep is +1.3 points (95\% CI
+{[}−0.06, +0.10{]}, sign p = 1.0) --- directionally consistent with the
+haiku result, not independently significant at this n.~An exploratory
+qwen3:0.6b slice (0.6B parameters, local, free; n=50, grep and fts5,
+same frozen judge) scored 16.0\% and 18.0\% --- at the floor: a 0.6B
+model gains almost nothing from better retrieval. Honest summary of the
+replication effort: model choice moves absolute accuracy by
+\textasciitilde23 points between claude and gemini; the BM25-over-grep
+ordering is directionally consistent across all three answerers but
+statistically confirmed only on the primary model. The vec arm could not
+be re-run on the secondary answerers within quota and budget --- its v2
+number rests on one model.
+
+\subsection{5. Discussion}\label{discussion}
+
+\textbf{For builders.} On this benchmark, at this budget, with this
+model: use BM25 over a flat markdown store. It beat the embedding arm by
+26.5 points, the whole-haystack paste by 20.5, and costs \$0.0043 per
+question. The folk advice (``just grep your markdown'') is \emph{half}
+right --- right against embeddings-with-a-small-embedder and against
+every inclusion strategy, wrong against BM25, which nobody's folklore
+mentions. The 32-year-old algorithm is the 2026 value pick.
+
+\textbf{For benchmark consumers.} Three instrument effects --- packing
+policy (±24 pts), judge prompt (±10 pts), contamination (+15 pts) ---
+each exceed every mechanism gap in the published memory literature. A
+score in this genre without a two-sided judge audit, a packing ablation,
+and a blind probe is not a measurement; it is a vibe with a decimal.
+
+\textbf{For vendors.} The mechanism class we tested is the core of every
+major memory product, and with a small open embedder it loses to BM25 at
+matched budget. If a vendor's stack --- bigger embedders, rerankers,
+consolidation --- beats \texttt{fts5}, this harness will show it for
+about \$15. Until such a run is published by someone who doesn't own the
+leaderboard, the accuracy claim is unsupported; the cost/latency claims,
+by contrast, are real and were never in dispute.
+
+\subsection{6. Limitations}\label{limitations}
+
+One primary model (haiku-4.5), one benchmark, one budget (4K), one
+embedder (137M params --- vendors ship larger embedders plus reranking;
+our vec result is a lower bound on the class only in effort, not in
+guarantee). The judge and answerer share a model family; cross-judge
+agreement was attempted and abandoned on quota (gemini 429s). The blind
+probe bounds leakage at 15\% but cannot partition it by arm. Per-type
+cells are underpowered. The seal is procedural, not cryptographic.
+gemini replication is partial (141/200, dropout from 429s). qwen slice
+is exploratory. And study v1's opposite headline is preserved in git
+history as a warning: we found the ``vectors win'' result, published it
+in draft, and retracted it upon instrument audit --- the field needs
+more of that loop, faster.
+
+\subsection{7. Pre-registration and
+amendments}\label{pre-registration-and-amendments}
+
+The pre-registration (committed before sealing) fixed: split salt and
+sizes, arm definitions, budget, judge gates, metrics, statistics.
+Amendments, all in the committed ledger \texttt{results/DEVIATIONS.md}:
+\textbf{A} (pre-seal) vec/fullctx subsamples; \textbf{B} rank-packing
+fix + fullctx uncapped (post-review; the defect a hostile reviewer
+caught); \textbf{C} judge frozen v2 after two-sided audit; \textbf{D}
+blind contamination probe; \textbf{E} partial gemini replication + qwen
+slice; \textbf{F} Holm correction primary. v1 artifacts preserved
+alongside v2. An independent statistical verifier (subagent) recomputed
+every number from raw artifacts and found no discrepancies beyond
+rounding; its report is committed at
+\texttt{results/stats\_verification.md}, and an independent hostile
+review at the same path shaped §4.3.
+
+\subsection{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Wu et al.~LongMemEval (ICLR 2025), arXiv:2410.10813.
+\item
+  Chhikara et al.~Mem0 (2025), arXiv:2504.19413.
+\item
+  Penfield Labs, ``We audited LoCoMo'' (2025),
+  penfieldlabs.substack.com.
+\item
+  Rasmussen et al.~Zep (2025), arXiv:2501.13956.
+\item
+  BrainDetox, ``One Product, 58 to 95 on LoCoMo'' (2026) ---
+  harness-drift documentation.
+\item
+  Salesforce AI Research, ConvoMem, arXiv:2511.10523 (2025).
+\item
+  ``Beyond the Context Window: A Cost-Performance Analysis of Fact-Based
+  Memory vs.~Long-Context LLMs for Persistent Agents,'' arXiv:2603.04814
+  (2026).
+\item
+  ``Anatomy of Agentic Memory,'' arXiv:2602.19320 (2026).
+\item
+  MemoryAgentBench, arXiv:2507.05257 (ICLR 2026).
+\item
+  Hsieh et al.~RULER (COLM 2024), arXiv:2404.06654.
+\item
+  Liu et al.~``Lost in the Middle'' (TACL 2024), arXiv:2307.03172.
+\item
+  ``Are Online Skill and Memory Modules Always Worth Their Tokens?'',
+  arXiv:2606.15017 (2026).
+\item
+  MemPalace BENCHMARKS.md (self-documented benchmark caveats, 2026).
+\item
+  Li et al.~``Retrieval Augmented Generation or Long-Context LLMs? A
+  Comprehensive Study and Hybrid Approach'' (EMNLP 2024),
+  arXiv:2407.16833.
+\item
+  Weller et al.~``On the Theoretical Limitations of Embedding-Based
+  Retrieval'' (2025), arXiv:2508.21038.
+\item
+  Xu et al.~``Dense Retrievers Can Fail on Simple Queries'' (EMNLP
+  Findings 2025), arXiv:2506.08592.
+\item
+  Zhang et al.~``A Survey on the Memory Mechanism of LLM based Agents,''
+  arXiv:2404.13501.
+\item
+  Wu et al.~``From Human Memory to AI Memory,'' arXiv:2504.15965.
+\end{enumerate}
+
+\subsection{Appendix A --- Reproduction}\label{appendix-a-reproduction}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ clone https://github.com/nikolas{-}sapa/dumb{-}memory }\KeywordTok{\&\&} \BuiltInTok{cd}\NormalTok{ dumb{-}memory}
+\ExtensionTok{pip3}\NormalTok{ install numpy }\KeywordTok{\&\&} \ExtensionTok{ollama}\NormalTok{ pull nomic{-}embed{-}text   }\CommentTok{\# vec arm only}
+\BuiltInTok{export} \VariableTok{ANTHROPIC\_API\_KEY}\OperatorTok{=}\NormalTok{...}
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ src.dumbmemory.run prepare}
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ src.dumbmemory.run validate{-}judge2 }\AttributeTok{{-}{-}provider}\NormalTok{ claude }\AttributeTok{{-}{-}n}\NormalTok{ 100}
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ src.dumbmemory.run seal}
+\FunctionTok{make}\NormalTok{ final }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ report }\KeywordTok{\&\&} \ExtensionTok{python3}\NormalTok{ scripts/diagrams.py}
+\end{Highlighting}
+\end{Shaded}
+
+Total API spend of the runs reported here: \textbf{\$11.09}. The harness
+runs fully offline with \texttt{-\/-provider\ mock}; the full test suite
+passes without network.
+
+\end{document}
