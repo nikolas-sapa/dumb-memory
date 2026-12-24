@@ -1,4 +1,5 @@
 {
+ "salt": "dumb-memory-v1",
  "n": 200,
  "question_ids": [
   "001be529",
@@ -202,7 +203,5 @@
   "gpt4_fa19884d",
   "gpt4_fe651585_abs"
  ],
- "salt": "dumb-memory-v1"
+ "sha256_of_qid_blob": "a5d4d7ad4c9c64bea9174b18e7e96ef74fb4f73bf838fb3eebbb7cc1b36028ef"
 }
-
-"sha256": "cc1a8cd9c70ab4d3445dcff891475a255c2a3d756b7b154ee65c819c2524fe5d"

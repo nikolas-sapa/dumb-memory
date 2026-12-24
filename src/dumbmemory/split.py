@@ -22,14 +22,13 @@ def fullctx_subsample(final_qids: list[str]) -> list[str]:
     return sorted(final_qids, key=_h)[:FULLCTX_SUBSAMPLE_N]
 
 def write_lock(path: str, final_qids: list[str]) -> None:
-    payload = {"salt": SALT, "n": len(final_qids), "question_ids": sorted(final_qids)}
-    blob = json.dumps(payload, sort_keys=True, indent=1)
+    qids = sorted(final_qids)
+    blob = json.dumps({"salt": SALT, "question_ids": qids}, sort_keys=True)
     digest = hashlib.sha256(blob.encode()).hexdigest()
+    payload = {"salt": SALT, "n": len(qids), "question_ids": qids,
+               "sha256_of_qid_blob": digest}
     with open(path, "w") as f:
-        f.write(blob + f'\n\n"sha256": "{digest}"\n')
+        json.dump(payload, f, indent=1)
 
 def lock_digest(path: str) -> str:
-    raw = open(path).read()
-    import re
-    m = re.search(r'"sha256": "([0-9a-f]{64})"', raw)
-    return m.group(1) if m else ""
+    return json.load(open(path)).get("sha256_of_qid_blob", "")
