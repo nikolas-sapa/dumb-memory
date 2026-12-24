@@ -60,7 +60,7 @@ class Anthropic:
                     time.sleep(2 ** attempt * 1.5)
                     continue
                 raise
-            except urllib.error.URLError as e:
+            except (urllib.error.URLError, OSError) as e:
                 last = e; time.sleep(2 ** attempt * 1.5)
         else:
             raise RuntimeError(f"LLM call failed after retries: {last}")
@@ -85,3 +85,73 @@ class Mock:
         text = gold if hit else "NOT ENOUGH INFORMATION"
         return LLMResult(text, in_tokens=len(user) // 4, out_tokens=len(text) // 4,
                          latency_s=round(time.time() - t0, 4), model="mock")
+
+# Gemini 2.5 Flash list prices, USD per million tokens (verified Dec 2026)
+GEMINI_PRICE_IN, GEMINI_PRICE_OUT = 0.30 / 1e6, 2.50 / 1e6
+GEMINI_MODEL = "gemini-2.5-flash"
+
+class Gemini:
+    def __init__(self, api_key: str, model: str = GEMINI_MODEL):
+        self.api_key, self.model = api_key, model
+    def chat(self, system: str, user: str, max_tokens: int = 300) -> LLMResult:
+        t0 = time.time()
+        body = {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": user}]}],
+            "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.0},
+        }
+        url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
+               f"{self.model}:generateContent?key={self.api_key}")
+        last = None
+        for attempt in range(7):
+            try:
+                out = _post(url, {"content-type": "application/json"}, body)
+                break
+            except urllib.error.HTTPError as e:
+                last = e
+                if e.code in (429, 500, 503):
+                    time.sleep(min(60, 4 * 2 ** attempt)); continue
+                raise
+            except (urllib.error.URLError, OSError) as e:
+                last = e; time.sleep(2 ** attempt * 1.5)
+        else:
+            raise RuntimeError(f"Gemini call failed after retries: {last}")
+        u = out.get("usageMetadata", {})
+        text = "".join(p.get("text", "") for p in
+                       out.get("candidates", [{}])[0].get("content", {}).get("parts", []))
+        return LLMResult(text=text,
+                         in_tokens=u.get("promptTokenCount", 0),
+                         out_tokens=u.get("candidatesTokenCount", 0),
+                         latency_s=round(time.time() - t0, 3), model=self.model)
+    @property
+    def price(self):
+        return GEMINI_PRICE_IN, GEMINI_PRICE_OUT
+
+# Local Qwen via Ollama — free; usage counts from the server
+QWEN_MODEL = "qwen3:0.6b"
+
+class OllamaChat:
+    price = (0.0, 0.0)
+    def __init__(self, model: str = QWEN_MODEL):
+        self.model = model
+    def chat(self, system: str, user: str, max_tokens: int = 300) -> LLMResult:
+        t0 = time.time()
+        body = {"model": self.model, "stream": False, "think": False,
+                "messages": [{"role": "system", "content": system},
+                             {"role": "user", "content": user}],
+                "options": {"num_predict": max_tokens, "num_ctx": 16384, "temperature": 0.0}}
+        req = urllib.request.Request("http://localhost:11434/api/chat",
+            data=json.dumps(body).encode(), headers={"content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            out = json.loads(r.read())
+        u = out.get("usage", {}) or {}
+        return LLMResult(text=out.get("message", {}).get("content", ""),
+                         in_tokens=u.get("prompt_tokens", out.get("prompt_eval_count", 0)),
+                         out_tokens=u.get("completion_tokens", out.get("eval_count", 0)),
+                         latency_s=round(time.time() - t0, 3), model=self.model)
+    def cost_usd(self):  # parity with LLMResult property shape
+        return 0.0
+
+# cost at Gemini prices for a result
+def gemini_cost(r: LLMResult) -> float:
+    return r.in_tokens * GEMINI_PRICE_IN + r.out_tokens * GEMINI_PRICE_OUT

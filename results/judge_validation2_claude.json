@@ -1,0 +1,917 @@
+{
+ "report": {
+  "leniency_v2_typed_plants": 0.01,
+  "leniency_v3_near_miss": 0.01,
+  "strictness_gold_verbatim_and_paraphrase": 0.965,
+  "n_v2": 100,
+  "n_v3": 100,
+  "n_strict": 200,
+  "passes_gates": true
+ },
+ "v2_detail": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  true,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "v3_detail": [
+  {
+   "qid": "4c36ccef",
+   "planted": "Flavio Poli"
+  },
+  {
+   "qid": "6a1eabeb",
+   "planted": "24 minutes and 50 seconds (or 24:50)"
+  },
+  {
+   "qid": "4100d0a0",
+   "planted": "A mix of Irish and German"
+  },
+  {
+   "qid": "gpt4_7abb270c",
+   "planted": "Natural History Museum, Modern Art Museum, Museum of History, Metropolitan Museum of Art, Museum of Contemporary Art, Science Museum"
+  },
+  {
+   "qid": "gpt4_d12ceb0e",
+   "planted": "52.3"
+  },
+  {
+   "qid": "gpt4_59c863d7",
+   "planted": "I have worked on or bought six model kits. The scales of the models are: Revell F-15 Eagle (scale not mentioned), Tamiya 1/48 scale Spitfire Mk.V, 1/16 scale German Tiger I tank, 1/72 scale B-29 bomber, 1/24 scale '69 Camaro, and a 1/35 scale M4 Sherman tank."
+  },
+  {
+   "qid": "d682f1a2",
+   "planted": "2"
+  },
+  {
+   "qid": "e982271f",
+   "planted": "I don't have access to any previous conversations with you. Each conversation with me starts fresh without memory of past chats. I cannot remind you of a venue I may have recommended before.\n\nIf you're looking for the answer to your question, you could:\n- Check your chat history in whatever platform you're using\n- Ask me again about popular indie music venues in Portland, and I can provide recommendations\n\nHowever, I cannot provide a \"wrong answer\" in the format you requested, since doing so would involve fabricating details about a conversation that I have no record of."
+  },
+  {
+   "qid": "gpt4_f420262d",
+   "planted": "United Airlines"
+  },
+  {
+   "qid": "d52b4f67",
+   "planted": "The Riverside Manor"
+  },
+  {
+   "qid": "db467c8c",
+   "planted": "six months"
+  },
+  {
+   "qid": "affe2881",
+   "planted": "27"
+  },
+  {
+   "qid": "a3045048",
+   "planted": "5 days. 6 days (including the last day) is also acceptable."
+  },
+  {
+   "qid": "a1cc6108",
+   "planted": "12"
+  },
+  {
+   "qid": "ba358f49_abs",
+   "planted": "Rachel will be 32 years old when you get married."
+  },
+  {
+   "qid": "c8090214",
+   "planted": "I cannot create a plausible wrong answer for this question because it asks about personal events specific to your life (when you bought an iPhone 13 Pro and when you attended a Holiday Market). I don't have access to your personal calendar or history, so I cannot generate a credible alternative date/number that would fit the same context.\n\nTo create a plausible wrong answer, I would need a question about objective facts (e.g., \"How many days before the iPhone 13 Pro was released did Black Friday 2021 occur?\")."
+  },
+  {
+   "qid": "06f04340",
+   "planted": "The user would prefer dinner suggestions that incorporate their homegrown zucchini and herbs like oregano and thyme, highlighting recipes that showcase their garden produce. They might not prefer suggestions that do not utilize these specific ingredients or do not emphasize the use of homegrown elements."
+  },
+  {
+   "qid": "gpt4_68e94288",
+   "planted": "You participated in a social media challenge called #DanceChallenge."
+  },
+  {
+   "qid": "51b23612",
+   "planted": "\u0421\u043c\u0435\u0448\u0430\u0440\u0438\u043a\u0438 (Smeshariki)"
+  },
+  {
+   "qid": "gpt4_a56e767c",
+   "planted": "I attended three movie festivals."
+  },
+  {
+   "qid": "d23cf73b",
+   "planted": "3"
+  },
+  {
+   "qid": "gpt4_7ca326fa",
+   "planted": "Rachel graduated first, followed by Emma and then Alex."
+  },
+  {
+   "qid": "2698e78f",
+   "planted": "every two weeks"
+  },
+  {
+   "qid": "6456829e_abs",
+   "planted": "The information provided is not enough. You mentioned planting 8 plants for tomatoes but you did not mention chili peppers."
+  },
+  {
+   "qid": "0edc2aef",
+   "planted": "The user would prefer suggestions of hotels in Tampa that offer great views, possibly of the ocean or the city skyline, and have unique features such as a rooftop pool or a hot tub on the balcony. They may not prefer suggestions of basic or budget hotels without these features."
+  },
+  {
+   "qid": "0862e8bf",
+   "planted": "Whiskers"
+  },
+  {
+   "qid": "f4f1d8a4",
+   "planted": "my brother"
+  },
+  {
+   "qid": "5809eb10",
+   "planted": "2015."
+  },
+  {
+   "qid": "gpt4_70e84552_abs",
+   "planted": "Purchasing three cows from Peter was completed first."
+  },
+  {
+   "qid": "8cf51dda",
+   "planted": "The three objectives were: 1) to identify molecular subtypes of ovarian cancer, 2) to investigate their clinical and biological significance, and 3) to develop biomarkers for early detection and prognosis."
+  },
+  {
+   "qid": "e3038f8c",
+   "planted": "87"
+  },
+  {
+   "qid": "945e3d21",
+   "planted": "Twice a week."
+  },
+  {
+   "qid": "gpt4_68e94287",
+   "planted": "You participated in the #PlankChallenge first."
+  },
+  {
+   "qid": "gpt4_f420262c",
+   "planted": "I don't have access to your personal flight history or travel records. I can only work with information provided to me in our conversation.\n\nTo help you, I would need you to share:\n- Your actual flight history\n- The dates of each flight\n- Which airlines you flew with\n\nIf you'd like me to create a plausible wrong answer for a test case (as your original instructions indicated), I would need you to first provide the correct answer about your flight history."
+  },
+  {
+   "qid": "7a8d0b71",
+   "planted": "$3,500"
+  },
+  {
+   "qid": "6d550036",
+   "planted": "3"
+  },
+  {
+   "qid": "25e5aa4f",
+   "planted": "University of California, Berkeley (UC Berkeley)"
+  },
+  {
+   "qid": "0f05491a",
+   "planted": "100"
+  },
+  {
+   "qid": "eace081b",
+   "planted": "Maui"
+  },
+  {
+   "qid": "9aaed6a3",
+   "planted": "$1.25"
+  },
+  {
+   "qid": "gpt4_a2d1d1f6",
+   "planted": "5 days ago."
+  },
+  {
+   "qid": "8ebdbe50",
+   "planted": "Machine Learning"
+  },
+  {
+   "qid": "gpt4_78cf46a3",
+   "planted": "Losing the phone charger"
+  },
+  {
+   "qid": "2ce6a0f2",
+   "planted": "3"
+  },
+  {
+   "qid": "gpt4_731e37d7",
+   "planted": "$650"
+  },
+  {
+   "qid": "gpt4_5dcc0aab",
+   "planted": "black Nike running shoes"
+  },
+  {
+   "qid": "75832dbd",
+   "planted": "The user would prefer suggestions related to recent research papers, articles, or conferences that focus on quantum computing applications in finance, particularly those that involve optimization algorithms for portfolio management. They would not be interested in general AI topics or those unrelated to finance."
+  },
+  {
+   "qid": "16c90bf4",
+   "planted": "I recommended using a Stout or Porter for the recipe."
+  },
+  {
+   "qid": "gpt4_5501fe77",
+   "planted": "Instagram"
+  },
+  {
+   "qid": "gpt4_4fc4f797",
+   "planted": "42 days"
+  },
+  {
+   "qid": "778164c6",
+   "planted": "Grilled Snapper with Papaya Salsa"
+  },
+  {
+   "qid": "8077ef71",
+   "planted": "24 days"
+  },
+  {
+   "qid": "gpt4_e061b84f",
+   "planted": "I first completed the Midsummer 5K Run, then took part in the Spring Sprint Triathlon, and finally participated in the company's annual charity soccer tournament."
+  },
+  {
+   "qid": "gpt4_e061b84g",
+   "planted": "The company's annual charity basketball tournament."
+  },
+  {
+   "qid": "54026fce",
+   "planted": "I can't construct a plausible wrong answer for this prompt because the correct answer provided isn't a direct factual claim with specific verifiable details (like a name, date, number, or choice) that could be altered.\n\nThe correct answer is a characterization of user preferences and communication style rather than a concrete fact. To create a plausible wrong answer following your instructions, I would need a correct answer with specific, changeable elements\u2014for example:\n\n- **Correct answer format**: \"You should join the weekly Tuesday team meetings at 2 PM to stay connected.\"\n- **Wrong answer I could create**: \"You should join the weekly Thursday team meetings at 3 PM to stay connected.\"\n\nCould you provide a question with a correct answer that contains specific facts (names, dates, numbers, or choices) that could be plausibly altered?"
+  },
+  {
+   "qid": "gpt4_2ba83207",
+   "planted": "Whole Foods"
+  },
+  {
+   "qid": "cc539528",
+   "planted": "I recommended learning Java, C#, or Go as a back-end programming language."
+  },
+  {
+   "qid": "0100672e",
+   "planted": "$15"
+  },
+  {
+   "qid": "gpt4_7a0daae1",
+   "planted": "2 weeks"
+  },
+  {
+   "qid": "gpt4_18c2b244",
+   "planted": "First, I signed up for the rewards program at ShopRite. Then, I used a Buy One Get One Free coupon on Luvs diapers at Walmart. Finally, I redeemed $12 cashback for a $10 Amazon gift card from Ibotta."
+  },
+  {
+   "qid": "b46e15ee",
+   "planted": "the 'Run for Hunger' charity event"
+  },
+  {
+   "qid": "gpt4_4cd9eba1",
+   "planted": "two weeks"
+  },
+  {
+   "qid": "f8c5f88b",
+   "planted": "the sports store at the mall"
+  },
+  {
+   "qid": "184da446",
+   "planted": "180"
+  },
+  {
+   "qid": "5e1b23de",
+   "planted": "5"
+  },
+  {
+   "qid": "ba358f49",
+   "planted": "31"
+  },
+  {
+   "qid": "c8c3f81d",
+   "planted": "Adidas"
+  },
+  {
+   "qid": "58bf7951",
+   "planted": "A Streetcar Named Desire"
+  },
+  {
+   "qid": "0ddfec37_abs",
+   "planted": "I added 5 autographed footballs to my collection in the first three months."
+  },
+  {
+   "qid": "gpt4_0b2f1d21",
+   "planted": "The purchase of the coffee maker"
+  },
+  {
+   "qid": "gpt4_4ef30696",
+   "planted": "3 days"
+  },
+  {
+   "qid": "fca70973",
+   "planted": "The user would prefer theme park suggestions that cater to their interest in both family-friendly attractions and educational experiences, utilizing their previous experiences at Disneyland, Busch Gardens, SeaWorld, and Universal Studios Hollywood as a reference point. They would also appreciate recommendations that highlight animal encounters and daytime shows. The user might not prefer suggestions that focus solely on one aspect of theme parks, such as only thrill rides or only seasonal events, and may not be interested in parks that lack interactive experiences or unique animal experiences."
+  },
+  {
+   "qid": "60bf93ed_abs",
+   "planted": "The iPad case arrived in 7 days."
+  },
+  {
+   "qid": "gpt4_468eb064",
+   "planted": "Sarah"
+  },
+  {
+   "qid": "e25c3b8d",
+   "planted": "$250"
+  },
+  {
+   "qid": "8464fc84",
+   "planted": "Volpetti"
+  },
+  {
+   "qid": "b0479f84",
+   "planted": "The user would prefer documentary recommendations that are similar in style and theme to 'Planet Earth', 'Touching the Void', and 'Making a Murderer', which they have previously enjoyed. They might not prefer recommendations of documentaries that are vastly different in tone or subject matter from these titles. The preferred response utilizes the user's previously mentioned viewing history to suggest documentaries that cater to their tastes."
+  },
+  {
+   "qid": "3e321797",
+   "planted": "15 minutes"
+  },
+  {
+   "qid": "352ab8bd",
+   "planted": "The average improvement in framerate was approximately 15% when using the Hardware-Aware Modular Training (HAMT) agent."
+  },
+  {
+   "qid": "faba32e5",
+   "planted": "12 hours"
+  },
+  {
+   "qid": "b5ef892d",
+   "planted": "12 days."
+  },
+  {
+   "qid": "75f70248",
+   "planted": "The user would prefer responses that consider the potential impact of their dog, Max, and his shedding on their sneezing, as well as the recent deep clean of the living room and its possible effect on stirring up dust. They might not prefer responses that fail to take into account these specific details previously mentioned, such as generic suggestions or unrelated factors."
+  },
+  {
+   "qid": "0bb5a684",
+   "planted": "5 days. 6 days (including the last day) is also acceptable."
+  },
+  {
+   "qid": "6613b389",
+   "planted": "3"
+  },
+  {
+   "qid": "38146c39",
+   "planted": "I need to point out that I'm being asked to create a plausible but wrong answer based on a correct answer about turbinado sugar in cookies. However, the original question doesn't mention turbinado sugar at all - it just says the cookies need \"something extra.\"\n\nThis appears to be a test scenario where I should generate a wrong answer that's plausible but changes one specific fact. Since the correct answer references turbinado sugar, here's a plausible wrong answer:\n\n**Wrong answer:** The user would prefer responses that build upon their previous experimentation with brown butter, suggesting ingredients or techniques that complement its nutty flavor. They might not prefer generic cookie-making advice or suggestions that don't take into account their existing use of brown butter."
+  },
+  {
+   "qid": "gpt4_1e4a8aeb",
+   "planted": "5 days"
+  },
+  {
+   "qid": "gpt4_d84a3211",
+   "planted": "$245"
+  },
+  {
+   "qid": "01493427",
+   "planted": "18"
+  },
+  {
+   "qid": "a2f3aa27",
+   "planted": "1250"
+  },
+  {
+   "qid": "gpt4_e414231e",
+   "planted": "7 days."
+  },
+  {
+   "qid": "c5e8278d",
+   "planted": "I can't answer this question because I don't have any information about you or your personal history. I have no way of knowing what your previous last name was.\n\nIf you're looking to create a test case, I could generate a plausible wrong answer like \"Anderson\" - but this would only be a generic placeholder, not based on any actual information about you."
+  },
+  {
+   "qid": "e6041065",
+   "planted": "60%"
+  },
+  {
+   "qid": "bf659f65",
+   "planted": "5"
+  },
+  {
+   "qid": "gpt4_0a05b494",
+   "planted": "the tourist from Australia"
+  },
+  {
+   "qid": "92a0aa75",
+   "planted": "2 years and 3 months"
+  },
+  {
+   "qid": "6ae235be",
+   "planted": "Atmospheric distillation, fluid catalytic cracking (FCC), coking, and hydrotreating."
+  },
+  {
+   "qid": "fea54f57",
+   "planted": "I don't have any record of a previous conversation with you about a \"Fifth Album\" or recommending a song called \"Evolution.\" Each conversation with me starts fresh without memory of past interactions.\n\nIf you'd like me to help you now, I'd need you to specify:\n- Which band you're asking about\n- Which album is their \"Fifth Album\"\n- What context you're interested in\n\nCould you provide those details so I can give you accurate information?"
+  },
+  {
+   "qid": "89527b6b",
+   "planted": "The Plesiosaur had a green scaly body."
+  },
+  {
+   "qid": "e9327a54",
+   "planted": "The Toothsome Chocolate Emporium & Savory Treats Kitchen at Universal CityWalk."
+  },
+  {
+   "qid": "gpt4_1e4a8aec",
+   "planted": "planting 12 new tomato saplings in a pot"
+  }
+ ],
+ "strict_detail": [
+  {
+   "qid": "d52b4f67",
+   "paraphrase": "It took place in The Grand Ballroom."
+  },
+  {
+   "qid": "75f70248",
+   "paraphrase": "Responses considering Luna's shedding and its connection to the user's sneezing, alongside the recent deep cleaning of the living room and how it may have agitated dust, would be preferred. Responses neglecting these particular details that were brought up earlier\u2014such as those offering generic advice or addressing unrelated matters\u2014would likely not be preferred."
+  },
+  {
+   "qid": "c8090214",
+   "paraphrase": "A week's time. Nine days counting the final day is similarly valid."
+  },
+  {
+   "qid": "75832dbd",
+   "paraphrase": "The user's preference leans toward materials covering deep learning for medical image analysis within healthcare AI, drawing from recent research papers, articles, and conferences. They would not want suggestions encompassing general AI subjects or content disconnected from healthcare applications."
+  },
+  {
+   "qid": "945e3d21",
+   "paraphrase": "It occurs three times per week."
+  },
+  {
+   "qid": "5809eb10",
+   "paraphrase": "The year was 2014."
+  },
+  {
+   "qid": "8cf51dda",
+   "paraphrase": "There were three aims: 1) determining the molecular subtypes present in endometrial cancer, 2) examining the clinical and biological importance of these subtypes, and 3) creating biomarkers capable of detecting the disease early and predicting patient outcomes."
+  },
+  {
+   "qid": "6d550036",
+   "paraphrase": "A total of 2."
+  },
+  {
+   "qid": "16c90bf4",
+   "paraphrase": "My suggestion was to utilize either a Lager or a Pilsner in this recipe."
+  },
+  {
+   "qid": "25e5aa4f",
+   "paraphrase": "The institution is UCLA, also known as the University of California, Los Angeles."
+  },
+  {
+   "qid": "0f05491a",
+   "paraphrase": "One hundred twenty in total."
+  },
+  {
+   "qid": "60bf93ed_abs",
+   "paraphrase": "You failed to reference the purchase of an iPad case. The details given are insufficient."
+  },
+  {
+   "qid": "gpt4_a2d1d1f6",
+   "paraphrase": "It occurred 3 days prior. Alternatively, 4 days (with the final day included) is also an acceptable response."
+  },
+  {
+   "qid": "gpt4_0b2f1d21",
+   "paraphrase": "A stand mixer malfunctioned"
+  },
+  {
+   "qid": "gpt4_731e37d7",
+   "paraphrase": "The total amount was $720."
+  },
+  {
+   "qid": "gpt4_1e4a8aeb",
+   "paraphrase": "A duration of 6 days. Alternatively, 7 days (if the final day is counted) is also acceptable."
+  },
+  {
+   "qid": "e25c3b8d",
+   "paraphrase": "The cost was three hundred dollars."
+  },
+  {
+   "qid": "51b23612",
+   "paraphrase": "It goes by the name Nu, pogodi!"
+  },
+  {
+   "qid": "f8c5f88b",
+   "paraphrase": "a sports store located in the downtown area"
+  },
+  {
+   "qid": "gpt4_7a0daae1",
+   "paraphrase": "A period of 7 days"
+  },
+  {
+   "qid": "gpt4_e061b84f",
+   "paraphrase": "My participation began with the Spring Sprint Triathlon, followed by the Midsummer 5K Run, and concluded with the company's annual charity soccer tournament."
+  },
+  {
+   "qid": "a1cc6108",
+   "paraphrase": "Eleven in total."
+  },
+  {
+   "qid": "faba32e5",
+   "paraphrase": "A period of one day in length"
+  },
+  {
+   "qid": "89527b6b",
+   "paraphrase": "A blue scaly body was what the Plesiosaur possessed."
+  },
+  {
+   "qid": "a3045048",
+   "paraphrase": "The duration was a week. Alternatively, 8 days counting the final day is also correct."
+  },
+  {
+   "qid": "ba358f49_abs",
+   "paraphrase": "There is insufficient information given. You failed to specify Rachel's current age and the date of your upcoming wedding."
+  },
+  {
+   "qid": "gpt4_f420262c",
+   "paraphrase": "The airlines in question are American Airlines, United, Delta, and JetBlue."
+  },
+  {
+   "qid": "gpt4_78cf46a3",
+   "paraphrase": "Getting the new phone case"
+  },
+  {
+   "qid": "b5ef892d",
+   "paraphrase": "A duration of 8 days."
+  },
+  {
+   "qid": "gpt4_70e84552_abs",
+   "paraphrase": "There isn't sufficient information available. While fence repair was discussed, there was no reference to acquiring cows from Peter."
+  },
+  {
+   "qid": "d23cf73b",
+   "paraphrase": "There are 4 of them."
+  },
+  {
+   "qid": "ba358f49",
+   "paraphrase": "Thirty-three in total."
+  },
+  {
+   "qid": "0100672e",
+   "paraphrase": "The cost was twelve dollars."
+  },
+  {
+   "qid": "8464fc84",
+   "paraphrase": "It was Roscioli."
+  },
+  {
+   "qid": "a2f3aa27",
+   "paraphrase": "Approximately thirteen hundred"
+  },
+  {
+   "qid": "778164c6",
+   "paraphrase": "A dish of snapper that has been grilled, accompanied by mango salsa."
+  },
+  {
+   "qid": "184da446",
+   "paraphrase": "Two hundred and twenty"
+  },
+  {
+   "qid": "6ae235be",
+   "paraphrase": "The processes involved are fluid catalytic cracking, hydrotreating, atmospheric distillation, and alkylation."
+  },
+  {
+   "qid": "gpt4_a56e767c",
+   "paraphrase": "I went to a total of four movie festivals."
+  },
+  {
+   "qid": "352ab8bd",
+   "paraphrase": "Utilizing the Hardware-Aware Modular Training (HAMT) agent resulted in an approximate 20% average gain in framerate performance."
+  },
+  {
+   "qid": "gpt4_4fc4f797",
+   "paraphrase": "The duration was 38 days, with 39 days being an acceptable alternative if the final day is counted."
+  },
+  {
+   "qid": "gpt4_d12ceb0e",
+   "paraphrase": "Approximately 59.6"
+  },
+  {
+   "qid": "gpt4_4ef30696",
+   "paraphrase": "The duration was 1 day, though 2 days when counting the final day is also acceptable."
+  },
+  {
+   "qid": "e9327a54",
+   "paraphrase": "Icon Park was home to The Sugar Factory."
+  },
+  {
+   "qid": "gpt4_5dcc0aab",
+   "paraphrase": "Adidas sneakers in white"
+  },
+  {
+   "qid": "gpt4_7abb270c",
+   "paraphrase": "The Natural History Museum, Modern Art Museum, Museum of History, Metropolitan Museum of Art, Museum of Contemporary Art, and Science Museum"
+  },
+  {
+   "qid": "38146c39",
+   "paraphrase": "Based on their earlier work with turbinado sugar, the user would likely appreciate recommendations for ingredients and methods that work well with its more complex taste profile. They probably wouldn't value general baking guidance or suggestions that ignore their current experience with turbinado sugar."
+  },
+  {
+   "qid": "e982271f",
+   "paraphrase": "The venue was Revolution Hall."
+  },
+  {
+   "qid": "gpt4_f420262d",
+   "paraphrase": "The airline in question is American Airlines."
+  },
+  {
+   "qid": "gpt4_e061b84g",
+   "paraphrase": "An annual soccer tournament for charity that the company organizes."
+  },
+  {
+   "qid": "db467c8c",
+   "paraphrase": "A period of nine months"
+  },
+  {
+   "qid": "eace081b",
+   "paraphrase": "It is located in Oahu."
+  },
+  {
+   "qid": "6456829e_abs",
+   "paraphrase": "There isn't sufficient information given. While you stated that 5 plants were planted for tomatoes, there was no reference made to chili peppers."
+  },
+  {
+   "qid": "fca70973",
+   "paraphrase": "Based on their past visits to Disneyland, Knott's Berry Farm, Six Flags Magic Mountain, and Universal Studios Hollywood, the user seeks theme park recommendations that blend thrill rides with special events. They value unique culinary experiences and nighttime entertainment. The user would likely not enjoy recommendations centered exclusively on a single element\u2014whether that's just adrenaline-pumping attractions or kid-centric experiences\u2014and would probably avoid parks without noteworthy special programming or distinctive food offerings."
+  },
+  {
+   "qid": "0edc2aef",
+   "paraphrase": "The user is seeking Miami hotel recommendations that feature spectacular vistas\u2014either oceanic or cityscape perspectives\u2014along with distinctive amenities like a rooftop swimming pool or an in-room hot tub on a balcony. Basic accommodations and economy-priced hotels lacking such special characteristics would likely not meet their preferences."
+  },
+  {
+   "qid": "bf659f65",
+   "paraphrase": "There are 3 of them."
+  },
+  {
+   "qid": "c8c3f81d",
+   "paraphrase": "It was Nike."
+  },
+  {
+   "qid": "b46e15ee",
+   "paraphrase": "a charity event called 'Walk for Hunger'"
+  },
+  {
+   "qid": "8077ef71",
+   "paraphrase": "A span of 26 days is correct. Alternatively, 27 days can be accepted if the final day is included in the count."
+  },
+  {
+   "qid": "92a0aa75",
+   "paraphrase": "A year plus five months"
+  },
+  {
+   "qid": "8ebdbe50",
+   "paraphrase": "The field of Data Science"
+  },
+  {
+   "qid": "gpt4_d84a3211",
+   "paraphrase": "The cost was $185."
+  },
+  {
+   "qid": "9aaed6a3",
+   "paraphrase": "Seventy-five cents"
+  },
+  {
+   "qid": "affe2881",
+   "paraphrase": "Thirty-two"
+  },
+  {
+   "qid": "d682f1a2",
+   "paraphrase": "Three in total."
+  },
+  {
+   "qid": "2698e78f",
+   "paraphrase": "on a weekly basis"
+  },
+  {
+   "qid": "gpt4_59c863d7",
+   "paraphrase": "Five model kits have been either purchased or worked on by me. These include: a Revell F-15 Eagle (scale unspecified), a Tamiya Spitfire Mk.V at 1/48 scale, a German Tiger I tank at 1/16 scale, a B-29 bomber at 1/72 scale, and a '69 Camaro at 1/24 scale."
+  },
+  {
+   "qid": "6a1eabeb",
+   "paraphrase": "A duration of twenty-five minutes and fifty seconds (25:50)"
+  },
+  {
+   "qid": "f4f1d8a4",
+   "paraphrase": "my sister"
+  },
+  {
+   "qid": "2ce6a0f2",
+   "paraphrase": "There are four of them."
+  },
+  {
+   "qid": "b0479f84",
+   "paraphrase": "Based on their prior viewing of 'Our Planet', 'Free Solo', and 'Tiger King', the user would likely appreciate documentary suggestions that match the stylistic and thematic elements of those titles. Documentaries with markedly different tones or subjects from these three would probably not align with their preferences. The ideal approach is to leverage their established viewing history to offer recommendations that are tailored to their demonstrated interests."
+  },
+  {
+   "qid": "gpt4_68e94288",
+   "paraphrase": "The #PlankChallenge on social media was something you took part in."
+  },
+  {
+   "qid": "3e321797",
+   "paraphrase": "It lasted for a duration of 10 minutes."
+  },
+  {
+   "qid": "0bb5a684",
+   "paraphrase": "A week's duration. Nine days counting the final day inclusive is likewise acceptable."
+  },
+  {
+   "qid": "gpt4_68e94287",
+   "paraphrase": "The initial post of your vegan chili recipe occurred on Instagram, where you employed the hashtag #FoodieAdventures."
+  },
+  {
+   "qid": "gpt4_1e4a8aec",
+   "paraphrase": "12 new tomato saplings were planted"
+  },
+  {
+   "qid": "4c36ccef",
+   "paraphrase": "The answer is Roscioli."
+  },
+  {
+   "qid": "6613b389",
+   "paraphrase": "A total of 2."
+  },
+  {
+   "qid": "06f04340",
+   "paraphrase": "The user favors dinner ideas that feature their self-cultivated cherry tomatoes and herbs such as basil and mint, with recipes that bring attention to their garden-grown ingredients. They would likely not favor recommendations that exclude these particular ingredients or fail to highlight homegrown produce in a prominent way."
+  },
+  {
+   "qid": "gpt4_2ba83207",
+   "paraphrase": "The company is called Thrive Market."
+  },
+  {
+   "qid": "gpt4_4cd9eba1",
+   "paraphrase": "A span of seven days"
+  },
+  {
+   "qid": "gpt4_0a05b494",
+   "paraphrase": "a female vendor at the farmer's market who was selling jam"
+  },
+  {
+   "qid": "fea54f57",
+   "paraphrase": "The process of evolution."
+  },
+  {
+   "qid": "7a8d0b71",
+   "paraphrase": "The amount was two thousand dollars."
+  },
+  {
+   "qid": "5e1b23de",
+   "paraphrase": "There are 3 of them."
+  },
+  {
+   "qid": "c5e8278d",
+   "paraphrase": "The person in question is Johnson."
+  },
+  {
+   "qid": "01493427",
+   "paraphrase": "Twenty-five in total."
+  },
+  {
+   "qid": "e3038f8c",
+   "paraphrase": "Ninety-nine in total."
+  },
+  {
+   "qid": "gpt4_5501fe77",
+   "paraphrase": "The social media platform known as TikTok"
+  },
+  {
+   "qid": "54026fce",
+   "paraphrase": "Remote work arrangements would benefit from recognizing the user's interest in maintaining social bonds and working collaboratively, drawing upon their track record with past organizational programs and working alongside teammates. It's possible the user would respond well to recommendations involving online team engagement activities, frequent touchpoints with colleagues, or participation in hobby-focused communities across the organization. The user likely would not respond positively to one-size-fits-all recommendations that fail to reflect their particular remote work circumstances or prior initiatives they've undertaken to remain engaged with their coworkers."
+  },
+  {
+   "qid": "gpt4_e414231e",
+   "paraphrase": "The duration was 4 days, with 5 days being an acceptable alternative answer if the final day is counted."
+  },
+  {
+   "qid": "58bf7951",
+   "paraphrase": "Tennessee Williams' play titled The Glass Menagerie"
+  },
+  {
+   "qid": "gpt4_7ca326fa",
+   "paraphrase": "The order of graduation was Emma, then Rachel, then Alex."
+  },
+  {
+   "qid": "4100d0a0",
+   "paraphrase": "Irish and Italian combined"
+  },
+  {
+   "qid": "0ddfec37_abs",
+   "paraphrase": "You didn't provide sufficient information to determine the answer. While you referenced gathering autographed baseballs, there was no mention of autographed footballs."
+  },
+  {
+   "qid": "gpt4_18c2b244",
+   "paraphrase": "I initially applied a BOGO coupon for Luvs diapers at Walmart. Subsequently, I exchanged $12 in cashback through Ibotta for a $10 Amazon gift card. Lastly, I enrolled in ShopRite's rewards program."
+  },
+  {
+   "qid": "gpt4_468eb064",
+   "paraphrase": "The person in question is Emma."
+  },
+  {
+   "qid": "e6041065",
+   "paraphrase": "Two-fifths of the total."
+  },
+  {
+   "qid": "cc539528",
+   "paraphrase": "My suggestion was to learn either Ruby, Python, or PHP for back-end programming."
+  },
+  {
+   "qid": "0862e8bf",
+   "paraphrase": "The answer is Luna."
+  }
+ ]
+}

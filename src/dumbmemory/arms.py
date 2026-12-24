@@ -32,22 +32,28 @@ def _load_turns(store_dir: str) -> list[dict]:
     return turns
 
 def _pack(turns: list[str], budget: int = BUDGET_TOKENS) -> str:
+    """Pack IN THE ORDER GIVEN (callers pass rank order, best first). If even the
+    first item exceeds the budget, include it truncated — never return empty."""
     out, used = [], 0
     for t in turns:
         tk = _tokens(t)
         if used + tk > budget:
+            if not out and t:
+                out.append(t[:budget * 4]); used = budget
             break
         out.append(t); used += tk
     return "\n".join(out)
 
 def _expand_neighbors(idxs: list[int], n: int, radius: int = 1) -> list[int]:
     """Shared packing policy for lexical arms: every hit turn brings its
-    neighbors so evidence keeps its local dialogue context."""
-    keep = set()
+    neighbors so evidence keeps its local dialogue context. PRESERVES RANK
+    ORDER: iterate hits best-first, appending unseen neighbors."""
+    keep, seen = [], set()
     for i in idxs:
         for j in range(max(0, i - radius), min(n, i + radius + 1)):
-            keep.add(j)
-    return sorted(keep)
+            if j not in seen:
+                seen.add(j); keep.append(j)
+    return keep
 
 # ---------------- arms ----------------
 
@@ -64,8 +70,10 @@ def arm_lastk(store_dir: str, question: str) -> tuple[str, dict]:
 def _query_terms(question: str) -> list[str]:
     stop = {"what","who","when","where","which","the","a","an","of","to","in","and",
             "did","does","do","is","was","were","for","on","with","how","that","this",
-            "did","user","assistant","me","my","i","their","they","it","at","as","be"}
-    return [w for w in re.findall(r"[a-z0-9]+", question.lower()) if w not in stop and len(w) > 2]
+            "did","user","assistant","me","my","i","their","they","it","at","as","be",
+            "about","from","have","has","you","we","us","our","was","were","been"}
+    return sorted({w for w in re.findall(r"[a-z0-9]+", question.lower())
+                   if w not in stop and len(w) > 2})
 
 def arm_grep(store_dir: str, question: str) -> tuple[str, dict]:
     t0 = time.time()
@@ -77,11 +85,12 @@ def arm_grep(store_dir: str, question: str) -> tuple[str, dict]:
     scored = [(score(t), i, t) for i, t in enumerate(turns)]
     hits = [s for s in scored if s[0] > 0]
     hits.sort(key=lambda x: (-x[0], x[1]))          # best first, stable
-    keep = _expand_neighbors([i for _, i, _ in hits[:BUDGET_TOKENS // 60]], len(turns))
-    texts = [f"[s{turns[i]['session']} {turns[i]['date']}] {turns[i]['role']}: {turns[i]['content']}"
-             for i in keep]
-    ctx = _pack(texts)
-    return ctx, {"retrieved_tokens": _tokens(ctx), "items": len(texts),
+    ranked = [i for _, i, _ in hits[:BUDGET_TOKENS // 50]]
+    keep = _expand_neighbors(ranked, len(turns))
+    ranked_texts = [f"[s{turns[i]['session']} {turns[i]['date']}] {turns[i]['role']}: {turns[i]['content']}"
+                    for i in keep]
+    ctx = _pack(ranked_texts)
+    return ctx, {"retrieved_tokens": _tokens(ctx), "items": len(ranked_texts),
                  "latency_s": round(time.time() - t0, 4), "zero_hit": not hits}
 
 def arm_fts5(store_dir: str, question: str) -> tuple[str, dict]:
@@ -96,11 +105,12 @@ def arm_fts5(store_dir: str, question: str) -> tuple[str, dict]:
         ids = [r[0] for r in db.execute("SELECT rowid FROM t WHERE t MATCH ? ORDER BY bm25(t)", (q,))]
     except sqlite3.OperationalError:
         ids = []
-    keep = _expand_neighbors(ids[:BUDGET_TOKENS // 60], len(rows))
-    texts = [f"[s{turns[i]['session']} {turns[i]['date']}] {rows[i]}" for i in keep]
-    ctx = _pack(texts)
+    ranked = ids[:BUDGET_TOKENS // 50]
+    keep = _expand_neighbors(ranked, len(rows))
+    ranked_texts = [f"[s{turns[j]['session']} {turns[j]['date']}] {rows[j]}" for j in keep]
+    ctx = _pack(ranked_texts)
     db.close()
-    return ctx, {"retrieved_tokens": _tokens(ctx), "items": len(texts),
+    return ctx, {"retrieved_tokens": _tokens(ctx), "items": len(ranked_texts),
                  "latency_s": round(time.time() - t0, 4)}
 
 # ---- vector arm (ollama nomic-embed-text, local, free) ----
@@ -158,14 +168,18 @@ def arm_vec(store_dir: str, question: str, cache_dir: str, ingest_ledger: list) 
             np.save(f, mat)
     qv = np.array(_ollama_embed([question])[0], dtype=np.float32)
     sims = mat @ qv / ((np.linalg.norm(mat, axis=1) * np.linalg.norm(qv)) + 1e-9)
-    top = np.argsort(-sims)[:BUDGET_TOKENS // 40]
-    picked = sorted(top.tolist())
-    texts = [f"[s{chunks[i]['session']} {chunks[i]['date']}] {chunks[i]['text']}" for i in picked]
-    ctx = _pack(texts)
+    top = np.argsort(-sims)[:BUDGET_TOKENS // 50]
+    texts = [f"[s{chunks[i]['session']} {chunks[i]['date']}] {chunks[i]['text']}" for i in top.tolist()]
+    ctx = _pack(texts)  # rank order, not chronological
     return ctx, {"retrieved_tokens": _tokens(ctx), "items": len(texts),
                  "latency_s": round(time.time() - t0, 4)}
 
-def arm_fullctx(store_dir: str, question: str, max_tokens: int = 120000) -> tuple[str, dict]:
+def arm_blind(store_dir: str, question: str) -> tuple[str, dict]:
+    """Contamination probe: NO context at all. Accuracy above ~0 here means the
+    answer model carries parametric knowledge of the benchmark keys."""
+    return "", {"retrieved_tokens": 0, "items": 0, "blind": True}
+
+def arm_fullctx(store_dir: str, question: str, max_tokens: int = 190000) -> tuple[str, dict]:
     turns = _load_turns(store_dir)
     texts = [f"[s{t['session']} {t['date']}] {t['role']}: {t['content']}" for t in turns]
     ctx, used = [], 0

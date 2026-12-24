@@ -12,7 +12,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.lib.colors import HexColor
 from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
-                                Spacer, Table, TableStyle, HRFlowable)
+                                Spacer, Table, TableStyle, HRFlowable, Image)
 
 INK = HexColor("#111111"); SOFT = HexColor("#555555"); HAIR = HexColor("#cccccc")
 ACC = HexColor("#7a1f1f")
@@ -45,7 +45,7 @@ def inline(t):
 def hf(canvas, doc):
     canvas.saveState()
     canvas.setFont("Helvetica", 6.6); canvas.setFillColor(SOFT)
-    canvas.drawString(20*mm, A4[1]-12*mm, "GREP BEATS THE HAYSTACK — dumb-memory study DUMB-MEMORY-V1")
+    canvas.drawString(20*mm, A4[1]-12*mm, "BM25 BEATS THE EMBEDDINGS — dumb-memory study DUMB-MEMORY-V1")
     canvas.drawCentredString(A4[0]/2, 9*mm, str(doc.page))
     canvas.restoreState()
 
@@ -149,6 +149,19 @@ def main():
                 i += 1
             story.append(make_table(rows, S, doc.width)); story.append(Spacer(1, 8))
             continue
+        m_fig = re.match(r"!\[([^\]]*)\]\((figs/[^)]+)\)", s)
+        if m_fig:
+            from reportlab.lib.utils import ImageReader
+            fp = os.path.join(ROOT, "paper", m_fig.group(2))
+            if os.path.exists(fp):
+                ir = ImageReader(fp); iw, ih = ir.getSize()
+                w = doc.width * 0.92; h = ih * w / iw
+                story.append(Spacer(1, 6))
+                story.append(Image(fp, width=w, height=h))
+                story.append(Paragraph(f"<i>{m_fig.group(1)}</i>",
+                             ParagraphStyle('cap', parent=S['p'], fontSize=8, textColor=SOFT, alignment=1)))
+                story.append(Spacer(1, 6))
+            i += 1; continue
         if s.startswith("# "):
             story.append(Paragraph(inline(s[2:]), S["title"])); i += 1; continue
         if s.startswith("## "):
