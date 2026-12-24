@@ -7,7 +7,7 @@ All figures computed from API usage fields in committed artifacts (not estimates
 | dev runs (lastk/grep/fts5/vec, n=100/100/100/50) | results/dev_*.jsonl | included below | | |
 | final runs (lastk/grep/fts5 n=200; vec n=100; fullctx n=50) | results/final_*.jsonl | | | |
 | judge validation (100 planted answers, incl. invalid v1 plants) | results/judge_validation.json | | | |
-| **Total** | | **10,100,525** | **37,415** | **$10.27** |
+| **Total** | | **10,100,525** | **37,415** | **$11.09** |
 
 Prices: claude-haiku-4-5 at $1/M input, $5/M output (list, Dec 2026).
 Embeddings: nomic-embed-text via local Ollama — $0; ingest tokens recorded per

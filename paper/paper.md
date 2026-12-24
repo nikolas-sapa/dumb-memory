@@ -113,7 +113,7 @@ BM25's win is broad: fts5 leads fullctx on multi-session (44% vs 17%), knowledge
 
 ### 4.5 Second answerer (partial)
 
-gemini-2.5-flash (free tier) as answerer with the same frozen judge and harness: grep arm completed 141 of 200 questions (persistent 429 quota exhaustion; near-random dropout, disclosed) and scored **19.1%** on the completed subset against claude's 42.5% on the same questions — model choice dominates mechanism choice on this benchmark. An exploratory qwen3:0.6b (0.6B, local, free) slice (n=50) is included in the repository artifacts; at that scale all arms sit near the blind floor and the comparison is uninformative, which is itself the point about tiny models.
+gemini-2.5-flash (free tier) as answerer with the same frozen judge and harness: the grep arm completed 141 of 200 questions (persistent 429 quota exhaustion; near-random dropout, disclosed) and scored **19.1%** on the completed subset against claude's 42.5% on the same questions; the fts5 arm completed 110 questions and scored 23.6%. On the 80 common questions, fts5 vs grep is +1.3 points (95% CI [−0.06, +0.10], sign p = 1.0) — directionally consistent with the haiku result, not independently significant at this n. An exploratory qwen3:0.6b slice (0.6B parameters, local, free; n=50, grep and fts5, same frozen judge) scored 16.0% and 18.0% — at the floor: a 0.6B model gains almost nothing from better retrieval. Honest summary of the replication effort: model choice moves absolute accuracy by ~23 points between claude and gemini; the BM25-over-grep ordering is directionally consistent across all three answerers but statistically confirmed only on the primary model. The vec arm could not be re-run on the secondary answerers within quota and budget — its v2 number rests on one model.
 
 ## 5. Discussion
 
@@ -164,4 +164,4 @@ python3 -m src.dumbmemory.run seal
 make final && make report && python3 scripts/diagrams.py
 ```
 
-Total API spend of the runs reported here: **$10.86**. The harness runs fully offline with `--provider mock`; the full test suite passes without network.
+Total API spend of the runs reported here: **$11.09**. The harness runs fully offline with `--provider mock`; the full test suite passes without network.
