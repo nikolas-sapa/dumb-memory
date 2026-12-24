@@ -58,7 +58,7 @@ Token counts come from API usage fields on every call (answer + judge), not esti
 
 ### 3.5 Statistics (precommitted)
 
-Two-sided paired sign tests on per-question judge correctness; 95% percentile bootstrap CIs (2,000 resamples) over questions. Power: n=200 detects an 8-point delta, n≈100 a 12-point delta (α=0.05, power≈0.8). No peeking: one seal, one unseal.
+Two-sided paired sign tests on per-question judge correctness; 95% percentile bootstrap CIs (2,000 resamples) over questions. Power: n=200 detects an 8-point delta, n≈100 a 12-point delta (α=0.05, power≈0.8). No peeking: one seal, one unseal. **Multiplicity:** we run four pairwise tests without correction; a Holm correction at α=0.05 leaves `vec` vs `grep` (raw p = 0.043) and `fullctx` vs `grep` (raw p = 0.039) as *suggestive* rather than confirmed — each would need Bonferroni-adjusted p < 0.0125. We flag this openly: the two headline results are one-sample-grade, not multi-comparison-proof, and the repo exists so that larger-n replications are cheap.
 
 ## 4. Results
 
