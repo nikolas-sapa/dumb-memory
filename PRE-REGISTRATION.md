@@ -65,6 +65,13 @@ reply exactly: NOT ENOUGH INFORMATION."
 
 - Primary: two-sided paired sign test on per-question judge correctness, each primary arm
   vs each of {grep, fts5, lastk} on the full final-200.
+- **Amendment A (before sealing; reason recorded in results/DEVIATIONS.md):** measured
+  local embedding throughput (~13 chunks/s on this M3 GPU) makes the `vec` arm on all 200
+  final questions a ~3-hour GPU job. `vec` therefore runs on the **first 100 final qids
+  in the same hash order** (`VEC_SUBSAMPLE_N = 100`), and on the first 50 dev qids.
+  Pairwise statistics between `vec` and other arms use the common qids (n≈100); power
+  statement for those pairs is a 12-point delta at α=0.05, power ≈ 0.8. All other arms
+  keep n=200.
 - Secondary: 95% percentile bootstrap CI on the accuracy delta, resampling questions
   (2,000 resamples).
 - Power: n=200 detects an 8-point true delta at α=0.05, power ≈ 0.8 (one-sided p=0.5 vs

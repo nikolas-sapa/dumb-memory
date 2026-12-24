@@ -23,4 +23,16 @@ This file is the complete list.
    `/api/embeddings` endpoint to the batched `/api/embed` endpoint (64/batch). Pure
    performance change; identical model and inputs. Cache contents unchanged semantically.
 
+4. **Vector-cache save bug (arms.py, scripts/prepass.py).** `np.save(path)` silently
+   appended `.npy`, so the cache-lookup check for `<qid>.vecs.json` never matched and the
+   `vec` arm would have re-embedded every question on every run. Fixed by saving through
+   an explicit file handle. No results were affected (caught before any sealed run).
+
+5. **Amendment A — `vec` subsample (PRE-REGISTRATION.md).** Measured embedding throughput
+   (~13 chunks/s ≈ 2.5 questions/min on the M3 GPU; 90K chunks total) put the full
+   300-question `vec` schedule at ~3 GPU-hours. Before sealing, the `vec` arm was scoped
+   to the first 100 final qids in hash order (and first 50 dev qids), pre-declared in the
+   pre-registration. Pairwise stats vs `vec` use common qids; power for those pairs is a
+   12-point delta. All other arms keep n=200.
+
 No other changes. Final-split question contents were never read before the sealed run.

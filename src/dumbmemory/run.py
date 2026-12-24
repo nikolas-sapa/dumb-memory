@@ -84,10 +84,15 @@ def cmd_run(args):
         qids = lock["question_ids"]
         digest = sp.lock_digest(os.path.join(SEALED, "final_lock.json"))
         print(f"final split: {len(qids)} qids, lock sha256={digest}")
+        order = sorted(qids, key=sp._h)
         if args.arm == "fullctx":
-            qids = sp.fullctx_subsample(qids)
+            qids = order[:sp.FULLCTX_SUBSAMPLE_N]
+        elif args.arm == "vec":
+            qids = order[:sp.VEC_SUBSAMPLE_N]
     else:
         qids = json.load(open(os.path.join(ROOT, "splits.json")))["dev"]
+        if args.arm == "vec":
+            qids = sorted(qids, key=sp._h)[:sp.VEC_SUBSAMPLE_N // 2]
     qids = qids[:args.limit] if args.limit else qids
     todo = []
     for qid in qids:

@@ -5,6 +5,7 @@ import hashlib, json, os
 SALT = "dumb-memory-v1"
 DEV_N, FINAL_N = 100, 200
 FULLCTX_SUBSAMPLE_N = 50
+VEC_SUBSAMPLE_N = 100  # Amendment A (see PRE-REGISTRATION.md / results/DEVIATIONS.md)
 
 def _h(qid: str) -> str:
     return hashlib.sha256((SALT + qid).encode()).hexdigest()

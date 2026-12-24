@@ -153,7 +153,9 @@ def arm_vec(store_dir: str, question: str, cache_dir: str, ingest_ledger: list) 
             ingest_ledger.append({"qid": os.path.basename(store_dir.rstrip("/")),
                                   "tokens": sum(_tokens(b) for b in batch)})
         mat = np.array(vecs, dtype=np.float32)
-        json.dump(chunks, open(cp, "w")); np.save(vp, mat)
+        json.dump(chunks, open(cp, "w"))
+        with open(vp, "wb") as f:
+            np.save(f, mat)
     qv = np.array(_ollama_embed([question])[0], dtype=np.float32)
     sims = mat @ qv / ((np.linalg.norm(mat, axis=1) * np.linalg.norm(qv)) + 1e-9)
     top = np.argsort(-sims)[:BUDGET_TOKENS // 40]
