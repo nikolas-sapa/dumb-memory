@@ -13,10 +13,11 @@
 
 ## ⏳ Remaining
 
-1. **arXiv** (https://arxiv.org/submit) — upload `arxiv/dumb-memory-arxiv-submission.tar.gz`,
-   subject: cs.CL or cs.AI. Both require an **endorsement** for first-time submitters —
-   ask any arXiv-published colleague (one code from them unlocks it), or hold until you
-   have one. Set license arXiv-nonexclusive; add the GitHub link + Zenodo DOI in Comments.
+1. **arXiv** — **HELD by decision (2026-12-25).** The kit stays ready at
+   `arxiv/dumb-memory-arxiv-submission.tar.gz`. When you have an endorsement code:
+   upload to cs.CL (primary) + cs.AI (cross-list), license arXiv-nonexclusive,
+   GitHub link + Zenodo DOI 10.5281/zenodo.25613334 in Comments. Until then, the
+   HF dataset and Zenodo DOI are the citable versions.
 2. **Zenodo↔GitHub link** — add the repo (nikolas-sapa/dumb-memory) as a related identifier
    on the Zenodo record so the DOI page points here.
 3. **Semantic Scholar / alphaXiv / HF Papers** — these auto-index arXiv; no manual action
