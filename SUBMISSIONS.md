@@ -48,3 +48,4 @@ probe = 15% leakage. All artifacts public; costs $11.09 total. Paper + repo insi
 markdown files?" fight with a sealed, pre-registered experiment. BM25 won. The embeddings
 lost. Pasting the whole history — the default everyone ships — lost *worse and cost 29×
 more*. The judge we used was worth ±10 points depending on one prompt sentence. 🧵
+DOI: 10.5281/zenodo.25613334
