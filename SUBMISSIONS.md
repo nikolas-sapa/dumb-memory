@@ -8,7 +8,7 @@
 | GitHub Release v1.0.0 (paper.pdf attached) | https://github.com/nikolas-sapa/dumb-memory/releases/tag/v1.0.0 | live |
 | GitHub Pages (paper as webpage) | https://nikolas-sapa.github.io/dumb-memory/ | live |
 | Hugging Face dataset (paper.pdf + results artifacts) | https://huggingface.co/datasets/niksapa/dumb-memory-results | published, verified |
-| Zenodo (DOI, 6 files) | https://doi.org/10.5281/zenodo.25613334 | published 2026-12-25 |
+| Zenodo v2.0 (canonical, 178 KB paper) | https://doi.org/10.5281/zenodo.25624807 | published 2026-12-25; v1.0 record 25613334 is the stale 5-page draft — cite 25624807 |
 | arXiv submission kit | `arxiv/dumb-memory-arxiv-submission.tar.gz` (LaTeX + figures) | ready; blocked on endorsement decision |
 
 ## ⏳ Remaining
