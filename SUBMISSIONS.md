@@ -6,23 +6,28 @@
 |---|---|---|
 | GitHub repo (code + artifacts + preprint) | https://github.com/nikolas-sapa/dumb-memory | public, all commits |
 | GitHub Release v1.0.0 (paper.pdf attached) | https://github.com/nikolas-sapa/dumb-memory/releases/tag/v1.0.0 | live |
-| GitHub Pages (paper as webpage) | https://nikolas-sapa.github.io/dumb-memory/ | enabled; first build takes ~1 min |
-| arXiv submission kit | `arxiv/dumb-memory-arxiv-submission.tar.gz` (LaTeX + figures) | ready to upload |
+| GitHub Pages (paper as webpage) | https://nikolas-sapa.github.io/dumb-memory/ | live |
+| Hugging Face dataset (paper.pdf + results artifacts) | https://huggingface.co/datasets/niksapa/dumb-memory-results | published, verified |
+| Zenodo (DOI, 6 files) | https://doi.org/10.5281/zenodo.25613334 | published 2026-12-25 |
+| arXiv submission kit | `arxiv/dumb-memory-arxiv-submission.tar.gz` (LaTeX + figures) | ready; blocked on endorsement decision |
 
-## ⏳ Needs you (2–10 minutes each)
+## ⏳ Remaining
 
 1. **arXiv** (https://arxiv.org/submit) — upload `arxiv/dumb-memory-arxiv-submission.tar.gz`,
-   subject: cs.CL or cs.AI. If your account is new to arXiv, cs.CL requires an
-   **endorsement** — ask any arXiv-published colleague, or submit to the moderation-friendly
-   cs.DL first. Set license arXiv-nonexclusive. Add the GitHub link in Comments.
-2. **Hugging Face dataset** — your `HF_TOKEN` (user `niksapa`) is fine-grained *without*
-   repo-write permission. Create a token with **write** scope, then:
-   `python3 scripts/upload_hf.py` (runs the upload I prepared; 2 minutes). Everything else is ready.
-3. **Zenodo** (DOI for permanent citation) — no token on this machine. Create one at
-   zenodo.org → Settings → API, then: `ZENODO_TOKEN=... python3 scripts/zenodo_deposit.py`
-   (script prepared; deposits paper + artifacts with a citable DOI).
-4. **Semantic Scholar / alphaXiv / HF Papers** — these auto-index arXiv; do them by
-   submitting to arXiv (step 1). No manual action.
+   subject: cs.CL or cs.AI. Both require an **endorsement** for first-time submitters —
+   ask any arXiv-published colleague (one code from them unlocks it), or hold until you
+   have one. Set license arXiv-nonexclusive; add the GitHub link + Zenodo DOI in Comments.
+2. **Zenodo↔GitHub link** — add the repo (nikolas-sapa/dumb-memory) as a related identifier
+   on the Zenodo record so the DOI page points here.
+3. **Semantic Scholar / alphaXiv / HF Papers** — these auto-index arXiv; no manual action
+   beyond submitting.
+
+## 📌 PDF version note
+
+The canonical paper is `paper/paper.pdf` at commit 0a0991f (7 pages, figures embedded) —
+byte-identical (178,009 bytes) to the HF and Zenodo copies. A later commit (34d321a)
+accidentally regressed the working-tree copy to a 5-page draft; restored 2026-12-25.
+If you rebuild from `make_paper_pdf.py`, diff against the HF copy before redepositing.
 
 ## 📝 Social drafts (post when ready — accounts are yours)
 
